@@ -1,5 +1,5 @@
 <?php
-require_once 'repository.php';
+require_once __DIR__.'/../repository/repository.php';
 
 function afficherPlats():void{
     $plats=getPlats();

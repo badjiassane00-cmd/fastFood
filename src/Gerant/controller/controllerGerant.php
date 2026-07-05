@@ -1,6 +1,6 @@
 <?php
-require_once 'servicesGerant.php';
-require_once 'affichage.php';
+require_once __DIR__.'/../services/servicesGerant.php';
+require_once __DIR__.'/../../commun/affichage/affichage.php';
 
 function gererValiderCommande():void{
     afficherCommandesParStatut('Payee');

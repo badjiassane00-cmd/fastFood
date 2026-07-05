@@ -1,6 +1,6 @@
 <?php
-require_once 'repository.php';
-require_once 'validator.php';
+require_once __DIR__.'/../../commun/repository/repository.php';
+require_once __DIR__.'/../../commun/validator/validator.php';
 
 function validerCommandeEntranteService(int $indexCommande):array{
     if(!indexCommandeValide($indexCommande)){

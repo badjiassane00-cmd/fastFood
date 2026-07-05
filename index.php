@@ -1,6 +1,6 @@
 <?php
-require_once 'controllerClient.php';
-require_once 'controllerGerant.php';
+require_once __DIR__.'/src/Client/controller/controllerClient.php';
+require_once __DIR__.'/src/Gerant/controller/controllerGerant.php';
 
 function afficherMenu():void{
     echo "\n** Systeme de Gestion de Commandes - Fast-Food **\n";
