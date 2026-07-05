@@ -1,5 +1,6 @@
 <?php
-require_once 'controller.php';
+require_once 'controllerClient.php';
+require_once 'controllerGerant.php';
 
 function afficherMenu():void{
     echo "\n** Systeme de Gestion de Commandes - Fast-Food **\n";
