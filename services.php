@@ -85,6 +85,10 @@ function assignerLivreurService(int $indexCommande,int $indexLivreur):array{
         return ['success'=>false,'message'=>'Commande introuvable'];
     }
 
+    if(!commandeEstEnPreparation($indexCommande)){
+        return ['success'=>false,'message'=>'Cette commande n\'est pas prete a etre expediee'];
+    }
+
     if(!indexLivreurValide($indexLivreur)){
         return ['success'=>false,'message'=>'Livreur introuvable'];
     }

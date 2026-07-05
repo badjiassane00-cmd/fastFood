@@ -93,6 +93,7 @@ function gererValiderCommande():void{
 }
 
 function gererAssignerLivreur():void{
+    afficherCommandesParStatut('En preparation');
     $indexCommande=(int)readline('Veuillez saisir l\'index de la commande a expedier : ');
     $indexLivreurs=afficherLivreursDisponibles();
 

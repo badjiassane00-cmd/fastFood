@@ -34,6 +34,11 @@ function commandeEstPayee(int $indexCommande):bool{
     return $commandes[$indexCommande]['statut']=='Payee';
 }
 
+function commandeEstEnPreparation(int $indexCommande):bool{
+    global $commandes;
+    return $commandes[$indexCommande]['statut']=='En preparation';
+}
+
 function numeroCarteValide(string $numeroCarte):bool{
     if(estChaineVide($numeroCarte)){
         return false;
