@@ -20,127 +20,46 @@ $livreurs=[
 
 $notifications=[];
 
-function ajouterClient(array $newClient):void{
-    global $clients;
-    $clients[]=$newClient;
-}
+function ajouterClient(array $newClient):void{}
 
-function ajouterPlat(array $newPlat):void{
-    global $plats;
-    $plats[]=$newPlat;
-}
+function ajouterPlat(array $newPlat):void{}
 
-function ajouterCommande(array $newCommande):int{
-    global $commandes;
-    $commandes[]=$newCommande;
-    return count($commandes)-1;
-}
+function ajouterCommande(array $newCommande):int{}
 
-function ajouterPaiement(array $newPaiement):void{
-    global $paiements;
-    $paiements[]=$newPaiement;
-}
+function ajouterPaiement(array $newPaiement):void{}
 
-function ajouterLivreur(array $newLivreur):void{
-    global $livreurs;
-    $livreurs[]=$newLivreur;
-}
+function ajouterLivreur(array $newLivreur):void{}
 
-function ajouterNotification(array $newNotification):void{
-    global $notifications;
-    $notifications[]=$newNotification;
-}
+function ajouterNotification(array $newNotification):void{}
 
-function trouverIndexClientParTelephone(string $telephone):int{
-    global $clients;
+function trouverIndexClientParTelephone(string $telephone):int{}
 
-    foreach($clients as $index=>$client){
-        if($client['telephone']==$telephone){
-            return $index;
-        }
-    }
+function ajouterLigneCommande(int $indexCommande,int $indexPlat,int $quantite):void{}
 
-    return -1;
-}
+function mettreAJourMontantTotalCommande(int $indexCommande,float $montant):void{}
 
-function ajouterLigneCommande(int $indexCommande,int $indexPlat,int $quantite):void{
-    global $commandes;
-    $commandes[$indexCommande]['lignes'][]=['platIndex'=>$indexPlat,'quantite'=>$quantite];
-}
+function mettreAJourStatutCommande(int $indexCommande,string $statut):void{}
 
-function mettreAJourMontantTotalCommande(int $indexCommande,float $montant):void{
-    global $commandes;
-    $commandes[$indexCommande]['montantTotal']=$montant;
-}
-
-function mettreAJourStatutCommande(int $indexCommande,string $statut):void{
-    global $commandes;
-    $commandes[$indexCommande]['statut']=$statut;
-}
-
-function mettreAJourStatutLivreur(int $indexLivreur,string $statut):void{
-    global $livreurs;
-    $livreurs[$indexLivreur]['statut']=$statut;
-}
+function mettreAJourStatutLivreur(int $indexLivreur,string $statut):void{}
 
 function affecterLivreurCommande(int $indexCommande,int $indexLivreur):void{
     global $commandes;
     $commandes[$indexCommande]['livreurIndex']=$indexLivreur;
 }
 
-function trouverIndexCommandesParStatut(string $statut):array{
-    global $commandes;
-    $resultat=[];
+function trouverIndexCommandesParStatut(string $statut):array{}
 
-    foreach($commandes as $index=>$commande){
-        if($commande['statut']==$statut){
-            $resultat[]=$index;
-        }
-    }
+function trouverIndexLivreursDisponibles():array{}
 
-    return $resultat;
-}
+function getPlats():array{}
 
-function trouverIndexLivreursDisponibles():array{
-    global $livreurs;
-    $resultat=[];
+function getPlat(int $indexPlat):array{}
 
-    foreach($livreurs as $index=>$livreur){
-        if($livreur['statut']=='Disponible'){
-            $resultat[]=$index;
-        }
-    }
+function getCommandes():array{}
 
-    return $resultat;
-}
+function getCommande(int $indexCommande):array{}
 
-function getPlats():array{
-    global $plats;
-    return $plats;
-}
+function getLivreurs():array{}
 
-function getPlat(int $indexPlat):array{
-    global $plats;
-    return $plats[$indexPlat];
-}
-
-function getCommandes():array{
-    global $commandes;
-    return $commandes;
-}
-
-function getCommande(int $indexCommande):array{
-    global $commandes;
-    return $commandes[$indexCommande];
-}
-
-function getLivreurs():array{
-    global $livreurs;
-    return $livreurs;
-}
-
-function getNotifications():array{
-    global $notifications;
-    return $notifications;
-}
+function getNotifications():array{}
 ?>
